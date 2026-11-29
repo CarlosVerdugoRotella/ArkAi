@@ -9,6 +9,7 @@ Una página con:
 - Número y fecha del permiso de edificación.
 - Propietario.
 - Profesionales intervinientes que existan: arquitecto, calculista, constructor, ITO, supervisor, revisor independiente, revisor de cálculo y proyectistas de especialidades. Los que no existen se omiten.
+- Bloque de verificación digital en el PDF final (ver sección 6).
 
 ## 2. Hojas de anotaciones
 - Cada hoja lleva número correlativo ("Hoja N de M").
@@ -32,15 +33,27 @@ Se integra al final de la última anotación (a continuación del último coment
 
 > Con esta nota se cierra el Libro de Obras por haberse terminado esta construcción y se certifica que esta fue ejecutada conforme a los planos y especificaciones técnicas del permiso de edificación otorgado (y sus modificaciones aprobadas, si las hubiere), de acuerdo con la normativa vigente.
 
-Debajo va la estampa de firma (línea, nombre y bajo el nombre el rol) de los profesionales que correspondan.
+Debajo va la estampa de firma (línea, nombre y bajo el nombre el rol) de los profesionales que correspondan. Al pie de esa misma página se repite el bloque de verificación digital, sin separar la nota de cierre ni interferir con las firmas.
 
 ## 4. Elementos que no van
 - Publicidad.
 - Marcas de fecha estimada.
 - Metadatos o marcas internas de la plataforma.
-- QR, hasta que el libro esté aprobado y publicado (fase posterior).
+- QR decorativos o ilustrativos.
 
 ## 5. Presentación
 - Tamaño carta, margen cómodo para perforar y archivar.
 - Tipografía sobria y legible; sin decoración.
 - Mismo formato en todas las obras.
+
+## 6. Verificación digital (QR y URL)
+- Después de que el usuario apruebe la tabla de entradas y antes de imprimir, el script que genera el PDF incorpora automáticamente el bloque de verificación en la carátula y al pie de la página que contiene la nota de cierre.
+- Usar un código único por libro, `LOD-AAAA-NNN-xxxxxx`: año, correlativo de tres dígitos y seis caracteres alfanuméricos aleatorios en minúscula. El correlativo `000` se reserva para pruebas. Una vez asignado, conservar el mismo código en todas las versiones del mismo libro.
+- Construir la URL `https://libro-de-obras-profesional.vercel.app/l/[CODIGO]`, reemplazando `[CODIGO]` por el código del libro. El QR apunta al visor, no a la URL directa del archivo en Supabase.
+- El bloque lleva el rótulo «Verificación digital del Libro de Obras», el código, la URL completa legible y un QR de aprox. 2,5 × 2,5 cm, generado con una librería de QR. El bloque es sobrio, sin publicidad y no sustituye la estampa de firma ni la firma manuscrita.
+- Guardar el PDF como `[CODIGO].pdf`, con una sola extensión `.pdf` y sin espacios. Comprobar ambos QR antes de imprimir.
+
+### Firma y publicación
+- Imprimir, firmar a mano y escanear. Comprobar que los QR se lean también en la copia escaneada.
+- Tras revisar que la copia firmada sea apta para publicación pública, subirla a la raíz del bucket público `libros` de Supabase con el mismo nombre `[CODIGO].pdf`. Si se reemplaza una copia, respaldar la versión anterior por separado y conservar el nombre activo para que el QR impreso no cambie.
+- Mientras no exista el archivo, el visor muestra «Documento en proceso de publicación». El visor no lista el contenido del bucket. Tras publicar, comprobar que la URL del QR abra el escaneo firmado correcto.
